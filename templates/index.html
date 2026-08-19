@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+
+        <form class="search-bar" method="POST">
+            <button type="submit">⌕</button>
+            <input
+                type="text"
+                name="city"
+                placeholder="Search for a city..."
+                autocomplete="off"
+                {% if weather %}value="{{ weather.city }}"{% endif %}
+            />
+        </form>
+
+        {% if error %}
+            <div class="error">{{ error }}</div>
+        {% endif %}
+
+        {% if weather %}
+        <div class="weather-card">
+            <div class="city">{{ weather.city }}</div>
+            <div class="country">{{ weather.country }}</div>
+            <div class="weather-icon">
+                <img src="https://openweathermap.org/img/wn/{{ weather.icon }}@2x.png" alt="icon"/>
+            </div>
+            <div class="big-temp">{{ weather.temp | int }}<sup>°</sup></div>
+            <div class="condition">{{ weather.description }}</div>
+        </div>
+
+        <div class="details-row">
+            <div class="detail-pill">
+                <span class="pill-label">Feels like</span>
+                <span class="pill-value">{{ weather.feels_like | int }}°</span>
+                <span class="pill-unit">Celsius</span>
+            </div>
+            <div class="detail-pill">
+                <span class="pill-label">Humidity</span>
+                <span class="pill-value">{{ weather.humidity }}</span>
+                <span class="pill-unit">Percent</span>
+            </div>
+        </div>
+        {% endif %}
+
+    </div>
+</body>
+</html>
